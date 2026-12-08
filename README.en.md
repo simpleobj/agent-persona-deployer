@@ -221,7 +221,7 @@ It is provided as is, without warranties of compatibility, merchantability, or f
 
 Follow applicable laws, service terms, software licenses, and organizational policies. A disclaimer does not grant access, redistribution rights, or immunity from legal obligations.
 
-Read **[DISCLAIMER.md](DISCLAIMER.md#english)** for full terms. No repository-wide open-source license is currently declared. Attribution does not relicense third-party material; see **[NOTICE.md](NOTICE.md#english)**.
+Read **[DISCLAIMER.md](DISCLAIMER.md#english)** for full terms. The original tool source, tests, and documentation are licensed under the **[MIT License](LICENSE)**. Third-party persona texts under `人格/01`–`08` are not covered; attribution does not relicense third-party material. See **[NOTICE.md](NOTICE.md#english)**.
 
 ---
 

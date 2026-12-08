@@ -218,7 +218,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\regression-workbuddy
 
 请遵守适用法律、服务条款、软件许可和组织政策。免责声明不授予访问权、分发权或其他授权，也不保证免除法定义务。
 
-完整中英说明见 **[DISCLAIMER.md](DISCLAIMER.md)**。仓库目前未声明统一开源许可证；第三方素材不因收录或署名而重新授权，详见 **[NOTICE.md](NOTICE.md)**。
+完整中英说明见 **[DISCLAIMER.md](DISCLAIMER.md)**。工具本体（脚本、测试、文档）采用 **[MIT 许可证](LICENSE)**；`人格/01`–`08` 等第三方素材不在 MIT 范围内，收录或署名不构成再授权，详见 **[NOTICE.md](NOTICE.md)**。
 
 ---
 

@@ -6,9 +6,9 @@
 
 ### 许可证状态
 
-本仓库目前**没有声明统一开源许可证**。公开可见不等于对复制、修改、再分发或商业使用作出无限授权；具体权利以权利人提供的许可及适用法律为准。发布免责声明不会自动为代码或素材添加许可证。
+本仓库的**工具本体**（脚本、测试、本项目原创文档）采用 **MIT 许可证**，全文见 [LICENSE](LICENSE)。
 
-如果维护者后续添加许可证，其范围应明确排除无权重新授权的第三方材料，并保留适用的署名及许可条款。GitHub 对仓库许可的说明见 [Licensing a repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)。
+MIT 范围**不包含** `人格/01`–`08` 等第三方人格正文，也不包含任何无权重新授权的第三方素材。收录、署名或公开可见均不构成对复制、修改、再分发或商业使用的授权；具体权利以权利人提供的许可及适用法律为准。GitHub 对仓库许可的说明见 [Licensing a repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)。
 
 ### 公开分发范围
 
@@ -32,9 +32,9 @@
 
 ### License status
 
-No repository-wide open-source license is currently declared. Public visibility is not an unrestricted grant to copy, modify, redistribute, or commercially use material. Applicable permissions depend on the rights holder's license and relevant law. A disclaimer does not add a software or content license.
+The **original tool** (scripts, tests, and documentation authored for this project) is licensed under the **MIT License**; see [LICENSE](LICENSE).
 
-Any future license should explicitly exclude third-party material the maintainer cannot relicense and preserve applicable notices. See GitHub's [repository licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
+The MIT grant does **not** cover the third-party persona texts under `人格/01`–`08`, nor any other third-party material the maintainer cannot relicense. Inclusion, attribution, or public visibility is not a grant to copy, modify, redistribute, or commercially use that material. Applicable permissions depend on the rights holder's license and relevant law. See GitHub's [repository licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
 
 ### Public distribution scope
 
