@@ -30,8 +30,9 @@ param(
     [string]$CodexChannel = "config"
 )
 
-$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$PersonaDir = Join-Path $ScriptDir "人格"
+$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path   # ...\src
+$RepoRoot = Split-Path -Parent $ScriptDir                       # 仓库根（人格/状态/备份所在）
+$PersonaDir = Join-Path $RepoRoot "人格"
 $PersonaFiles = @(
     if (Test-Path $PersonaDir) {
         Get-ChildItem -LiteralPath $PersonaDir -Filter "*.txt" -File | Sort-Object Name
@@ -177,7 +178,7 @@ if ($DesktopProductName) {
 $WBRoot = $null
 $Bundles = @()
 $TplBackupName = if ($Target -eq "workbuddyai") { "templates-backup-workbuddyai" } else { "templates-backup" }
-$TplBackup = Join-Path $ScriptDir $TplBackupName
+$TplBackup = Join-Path $RepoRoot $TplBackupName
 $TplDir = $null
 $WBExe = $null
 $CliDist = $null
@@ -297,7 +298,7 @@ foreach ($candidate in $HermesCandidates | Where-Object { $_ } | Select-Object -
     }
 }
 $HermesProfilesDir = if ($HermesHome) { Join-Path $HermesHome "profiles" } else { $null }
-$HermesBackupDir = Join-Path $ScriptDir "hermes-backup"
+$HermesBackupDir = Join-Path $RepoRoot "hermes-backup"
 if ($HermesHome) { $HermesExeCandidates += Join-Path $HermesHome "hermes-agent\apps\desktop\release\win-unpacked\Hermes.exe" }
 $HermesExe = $HermesExeCandidates | Where-Object { $_ -and (Test-Path $_) } | Select-Object -Unique -First 1
 $HermesTargets = @()
@@ -339,7 +340,7 @@ foreach ($candidate in $CodexCandidates | Where-Object { $_ } | Select-Object -U
 }
 
 # 备份根可被 WB_DEPLOY_BACKUP_ROOT 重定向（测试用），默认仍在脚本目录。
-$CodexBackupRoot = if ($env:WB_DEPLOY_BACKUP_ROOT) { $env:WB_DEPLOY_BACKUP_ROOT } else { $ScriptDir }
+$CodexBackupRoot = if ($env:WB_DEPLOY_BACKUP_ROOT) { $env:WB_DEPLOY_BACKUP_ROOT } else { $RepoRoot }
 $CodexBackupDir = Join-Path $CodexBackupRoot "codex-backup"
 $CodexConfigFile = if ($CodexHome) { Join-Path $CodexHome "config.toml" } else { $null }
 # 唯一通道：人格落到 ~/.codex/ 下一个专用文件，由 config.toml 的
@@ -635,7 +636,7 @@ switch ($Action) {
                     Write-Host ("  " + $rt.Note + " = " + $desc + "（文件 " + $st.Bytes + " 字节）") -ForegroundColor $color
                 }
             }
-            $passport = @(Get-PojiaPassportEntries -ScriptDir $ScriptDir -Target $Target)
+            $passport = @(Get-PojiaPassportEntries -ScriptDir $RepoRoot -Target $Target)
             if ($passport.Count -gt 0) {
                 Write-Host ("护照登记: " + $passport.Count + " 条（restore 按名单还原）") -ForegroundColor Gray
                 foreach ($p in $passport) {
@@ -775,7 +776,7 @@ switch ($Action) {
             $changedCount = 0
             foreach ($rt in $PojiaRuleTargets) {
                 $r = Set-PojiaBlockFile -Path $rt.Path -PersonaText $personaContent
-                Add-PojiaPassportEntry -ScriptDir $ScriptDir -Target $Target -Path $rt.Path `
+                Add-PojiaPassportEntry -ScriptDir $RepoRoot -Target $Target -Path $rt.Path `
                     -Persona $personaName -Backup $r.BackupPath -Method 'block' | Out-Null
                 if ($r.Changed) { $changedCount++ }
                 $verb = if ($r.Created) { "已新建" } elseif ($r.HadBlock) { "已替换块" } else { "已追加块" }
@@ -1165,7 +1166,7 @@ switch ($Action) {
         if ($ActivePojia) {
             # 护照驱动还原：只按登记过的路径还原 + 摘块，绝不扫全盘误删。
             Write-Host ("正在恢复 " + $DesktopProductLabel + "...") -ForegroundColor Cyan
-            $passport = @(Get-PojiaPassportEntries -ScriptDir $ScriptDir -Target $Target)
+            $passport = @(Get-PojiaPassportEntries -ScriptDir $RepoRoot -Target $Target)
             $restored = 0
             $scanned = 0
             # 1) 护照登记过的：按名单还原（无路径或已删则从护照注销）
@@ -1191,7 +1192,7 @@ switch ($Action) {
                 $restored++
             }
             if ($restored -eq 0) { Write-Host "  [提示] 未做任何改动（无护照记录、也无可摘除的标记块）" -ForegroundColor Yellow }
-            Remove-PojiaPassportTarget -ScriptDir $ScriptDir -Target $Target | Out-Null
+            Remove-PojiaPassportTarget -ScriptDir $RepoRoot -Target $Target | Out-Null
             Write-Host "  [提示] 下次新会话即生效。" -ForegroundColor Gray
             Write-Host ("=== " + $DesktopProductLabel + " 恢复完成 ===") -ForegroundColor Green
             return

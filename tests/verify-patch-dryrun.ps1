@@ -16,7 +16,7 @@
 $ErrorActionPreference = "Stop"
 
 $RepoRoot = Split-Path -Parent $PSScriptRoot
-. (Join-Path $RepoRoot "deploy-lib.ps1")
+. (Join-Path (Join-Path $RepoRoot "src") "deploy-lib.ps1")
 
 $script:Failures = @()
 $script:PassCount = 0
@@ -434,7 +434,7 @@ Assert-True (@(Get-QoderTargets -HomeDir $qoderHome).Count -eq 2) "不传 Channe
 Write-Host ""
 Write-Host "=== G. Qoder 全链路与双目标隔离 ===" -ForegroundColor Cyan
 
-$deployScript = Join-Path $RepoRoot "deploy.ps1"
+$deployScript = Join-Path (Join-Path $RepoRoot "src") "deploy.ps1"
 $probePersona = $personaFiles[0].Name
 
 function Invoke-DeployProbe {

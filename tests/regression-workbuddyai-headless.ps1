@@ -12,7 +12,7 @@
 
 $ErrorActionPreference = "Stop"
 
-$deployScript = Join-Path (Split-Path -Parent $PSScriptRoot) "deploy.ps1"
+$deployScript = Join-Path (Join-Path (Split-Path -Parent $PSScriptRoot) "src") "deploy.ps1"
 $statusOutput = (& $deployScript status workbuddyai 6>&1 2>&1 | ForEach-Object { $_.ToString() }) -join "`n"
 
 $failed = @()

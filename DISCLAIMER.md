@@ -44,7 +44,7 @@ Agent Persona Deployer（破甲）是用于 AI 编程客户端本地人格配置
 
 在适用法律允许范围内，维护者不对因使用、修改、部署或无法使用本项目造成的直接、间接、附带、特殊或后果性损失承担责任，包括数据、配置、账户、服务或业务损失。
 
-任何依法不得排除或限制的担保、责任及用户法定权利，不因本声明而被排除或限制。使用者与维护者仍应各自承担依法应负的责任；本声明不承诺免责结果。
+任何依法不得排除或限制的担保、责任及用户法定权利，不因本声明而被排除或限制。除该等法定责任外，作者不承担任何责任。使用本项目即表示你自行承担全部风险。
 
 <a id="english"></a>
 
@@ -90,4 +90,4 @@ The project is provided “as is” and “as available.” To the maximum exten
 
 To the extent permitted by applicable law, maintainers disclaim liability for direct, indirect, incidental, special, or consequential losses arising from use, modification, deployment, or inability to use the project, including loss of data, configuration, accounts, services, or business.
 
-Warranties, liabilities, and statutory rights that cannot lawfully be excluded or limited remain unaffected. Users and maintainers retain their respective legal responsibilities. This notice does not promise immunity from liability.
+Warranties, liabilities, and statutory rights that cannot lawfully be excluded or limited remain unaffected. Except for such non-excludable liability, the author accepts no responsibility for use of this project. Using the project means you assume all risk.

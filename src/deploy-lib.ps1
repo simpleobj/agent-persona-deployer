@@ -716,10 +716,10 @@ function Format-DisplayPadRight {
     return $Text + (' ' * $pad)
 }
 
-$script:WBMenuWidth = 58
+$script:WBMenuWidth = 64
 $script:WBMenuNameWidth = 14
 $script:WBMenuEditionWidth = 8
-$script:WBMenuMethodWidth = 18
+$script:WBMenuMethodWidth = 23
 
 function Get-TargetMenuModel {
     # 菜单的结构化模型：渲染与"宽度不超框"的测试都基于它，避免两处描述漂移。

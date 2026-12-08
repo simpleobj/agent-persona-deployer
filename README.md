@@ -52,6 +52,8 @@
 
 > [!IMPORTANT]
 > 这是实验性第三方工具。部署可能覆盖现有人格、规则或客户端程序文件。请先阅读 [免责声明](DISCLAIMER.md) 与 [已知限制](#limits)。提示词不会自动授予系统权限，也不保证改变模型服务端策略。
+>
+> **使用风险由你自行承担。本项目按“现状”提供，不作任何担保；在适用法律允许的最大范围内，作者不对因使用或无法使用本项目造成的任何直接、间接、附带或后果性损失负责。**
 
 <a id="quick-start"></a>
 
@@ -89,16 +91,16 @@ cd agent-persona-deployer
 
 ```powershell
 # 查看某个客户端的部署状态
-powershell -NoProfile -ExecutionPolicy Bypass -File .\deploy.ps1 status claude
+powershell -NoProfile -ExecutionPolicy Bypass -File .\src\deploy.ps1 status claude
 
 # 将示例人格部署到 Claude Code
-powershell -NoProfile -ExecutionPolicy Bypass -File .\deploy.ps1 install claude "09-Example-工程协作助手.txt"
+powershell -NoProfile -ExecutionPolicy Bypass -File .\src\deploy.ps1 install claude "09-Example-工程协作助手.txt"
 
 # 恢复该客户端的托管改动
-powershell -NoProfile -ExecutionPolicy Bypass -File .\deploy.ps1 restore claude
+powershell -NoProfile -ExecutionPolicy Bypass -File .\src\deploy.ps1 restore claude
 
 # 打开交互式客户端选择菜单
-powershell -NoProfile -ExecutionPolicy Bypass -File .\deploy.ps1 install menu
+powershell -NoProfile -ExecutionPolicy Bypass -File .\src\deploy.ps1 install menu
 ```
 
 `-ExecutionPolicy Bypass` 仅用于此 PowerShell 进程；上述命令不设置全局执行策略。部署 WorkBuddy 到受保护安装目录时，脚本可能请求管理员权限，并会重启所选客户端。Codex 与 Hermes 在检测到正在运行时也可能被重启；请先保存当前工作，尤其注意 Codex 适配器会结束名为 `codex` 的进程。
@@ -188,11 +190,13 @@ agent-persona-deployer/
 ├── README.md / README.en.md      # 中英文首页
 ├── DISCLAIMER.md / NOTICE.md     # 使用责任、权利与第三方说明
 ├── CHANGELOG.md                  # 公开变更记录
-├── deploy.ps1                   # 主入口
-├── deploy-lib.ps1               # 探测、补丁、配置处理与菜单
-├── deploy-pojia.ps1             # 标记块、部署记录和任务辅助函数
-├── deploy-intl.ps1              # WorkBuddyAI 兼容入口
+├── LICENSE                       # MIT（仅覆盖原创代码与文档）
 ├── 部署.bat / 查看状态.bat / 恢复.bat
+├── src/
+│   ├── deploy.ps1               # 主入口
+│   ├── deploy-lib.ps1           # 探测、补丁、配置处理与菜单
+│   ├── deploy-pojia.ps1         # 标记块、部署记录和任务辅助函数
+│   └── deploy-intl.ps1          # WorkBuddyAI 兼容入口
 ├── 人格/                        # 示例与个人提示词
 ├── docs/assets/banner.svg       # 原创矢量横幅
 └── tests/                       # 干跑验证与客户端回归脚本
@@ -214,7 +218,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\regression-workbuddy
 
 ## ⚖️ 免责声明与权利说明
 
-本工具供合法、已获授权的本地配置管理、学习和研究使用，与所适配客户端的开发商无隶属、赞助或官方合作关系。它按现状提供，不保证兼容性、适销性或特定目的适用性；在适用法律允许范围内，维护者不对使用造成的损失承担责任，依法不可排除的责任除外。
+本工具供合法、已获授权的本地配置管理、学习和研究使用，与所适配客户端的开发商无隶属、赞助或官方合作关系。它按“现状”提供，不保证兼容性、适销性或特定目的适用性。**在适用法律允许的最大范围内，作者不对因使用、修改、部署或无法使用本项目造成的任何直接、间接、附带、特殊或后果性损失承担任何责任；依法不得排除的责任除外。使用即表示你自行承担全部风险。**
 
 请遵守适用法律、服务条款、软件许可和组织政策。免责声明不授予访问权、分发权或其他授权，也不保证免除法定义务。
 

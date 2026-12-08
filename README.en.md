@@ -52,6 +52,8 @@ Put your preferred communication style, coding practices, verification habits, a
 
 > [!IMPORTANT]
 > This is an experimental third-party tool. Deployment may overwrite existing instructions, rules, or application files. Read the [disclaimer](DISCLAIMER.md#english) and [known limits](#limits). A prompt does not grant system permissions or guarantee changes to model-provider policies.
+>
+> **Use at your own risk. The project is provided “as is” without warranties. To the maximum extent permitted by applicable law, the author accepts no liability for any direct, indirect, incidental, or consequential loss arising from use or inability to use the project.**
 
 <a id="quick-start"></a>
 
@@ -89,16 +91,16 @@ Run these from the project root. Target IDs are listed below.
 
 ```powershell
 # Inspect a target
-powershell -NoProfile -ExecutionPolicy Bypass -File .\deploy.ps1 status claude
+powershell -NoProfile -ExecutionPolicy Bypass -File .\src\deploy.ps1 status claude
 
 # Deploy the included example to Claude Code
-powershell -NoProfile -ExecutionPolicy Bypass -File .\deploy.ps1 install claude "09-Example-工程协作助手.txt"
+powershell -NoProfile -ExecutionPolicy Bypass -File .\src\deploy.ps1 install claude "09-Example-工程协作助手.txt"
 
 # Restore managed changes
-powershell -NoProfile -ExecutionPolicy Bypass -File .\deploy.ps1 restore claude
+powershell -NoProfile -ExecutionPolicy Bypass -File .\src\deploy.ps1 restore claude
 
 # Open the interactive target menu
-powershell -NoProfile -ExecutionPolicy Bypass -File .\deploy.ps1 install menu
+powershell -NoProfile -ExecutionPolicy Bypass -File .\src\deploy.ps1 install menu
 ```
 
 `-ExecutionPolicy Bypass` applies to this PowerShell process; these commands do not change the global execution policy. WorkBuddy deployment may request elevation for protected installation directories and restarts the selected client. Codex and Hermes may also be restarted when detected as running. Save your work first; the Codex adapter terminates processes named `codex`.
@@ -189,11 +191,13 @@ agent-persona-deployer/
 ├── README.md / README.en.md      # Chinese and English homepages
 ├── DISCLAIMER.md / NOTICE.md     # Responsibilities, rights, and attribution
 ├── CHANGELOG.md                  # Public change history
-├── deploy.ps1                   # Main entry point
-├── deploy-lib.ps1               # Detection, patches, configuration, menus
-├── deploy-pojia.ps1             # Managed blocks, records, task helpers
-├── deploy-intl.ps1              # WorkBuddyAI compatibility entry
+├── LICENSE                       # MIT (original code and docs only)
 ├── 部署.bat / 查看状态.bat / 恢复.bat
+├── src/
+│   ├── deploy.ps1               # Main entry point
+│   ├── deploy-lib.ps1           # Detection, patches, configuration, menus
+│   ├── deploy-pojia.ps1         # Managed blocks, records, task helpers
+│   └── deploy-intl.ps1          # WorkBuddyAI compatibility entry
 ├── 人格/                        # Included example and local personas
 ├── docs/assets/banner.svg       # Original vector banner
 └── tests/                       # Dry-run and client regression scripts
@@ -217,7 +221,7 @@ Report compatibility problems through [Issues](https://github.com/simpleobj/agen
 
 This tool is intended for lawful, authorized local configuration, education, and research. It is independent of, and is not sponsored or endorsed by, the developers of the clients it adapts.
 
-It is provided as is, without warranties of compatibility, merchantability, or fitness for a particular purpose. To the extent permitted by applicable law, maintainers disclaim liability for losses arising from use; liabilities that cannot lawfully be excluded remain unaffected.
+It is provided “as is”, without warranties of compatibility, merchantability, or fitness for a particular purpose. **To the maximum extent permitted by applicable law, the author accepts no liability for any direct, indirect, incidental, special, or consequential loss arising from use, modification, deployment, or inability to use this project, except for liability that cannot lawfully be excluded. Using the project means you assume all risk.**
 
 Follow applicable laws, service terms, software licenses, and organizational policies. A disclaimer does not grant access, redistribution rights, or immunity from legal obligations.
 
