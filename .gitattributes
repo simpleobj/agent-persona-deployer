@@ -1,0 +1,10 @@
+# PowerShell files retain their UTF-8 BOM for Windows PowerShell 5.1.
+*.ps1 text eol=crlf
+# Existing Chinese batch launchers use Windows code page 936.
+*.bat text eol=crlf
+*.md text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.svg text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

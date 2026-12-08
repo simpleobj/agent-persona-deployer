@@ -1,0 +1,60 @@
+# Local deployment state and original client configuration. Never publish.
+/状态/
+/codex-backup/
+/hermes-backup/
+/templates-backup*/
+/qoder-backup*/
+/backup-*/
+/.private/
+/.ai-memory/
+/.codex/
+/.agents/
+/.aws/
+
+# Private changelog contains local machine details.
+/修改记录.md
+
+# Keep newly collected prompts out of the repo by default.
+# The guide, the eight legacy personas, and the example are explicitly allowed.
+/人格/*
+!/人格/README.md
+!/人格/0[1-8]-*.txt
+!/人格/09-Example-工程协作助手.txt
+
+# Tests and runtime artifacts.
+/tests/_dryrun/
+*.bak
+*.bak-*
+*.orig
+*.bundle
+*.log
+*.tmp
+*.tmp-*
+*.patch-test
+*.exe
+*.dll
+*.asar
+*.zip
+*.7z
+*.rar
+*.pcap
+*.pcapng
+
+# Credentials and local tooling.
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+.vscode/
+.idea/
+node_modules/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Adapter-specific adjacent backup files.
+*.qoderbak

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="430" viewBox="0 0 1280 430" role="img" aria-labelledby="title desc">
+  <title id="title">破甲 · Agent Persona Deployer</title>
+  <desc id="desc">A Windows toolkit for deploying, switching, and restoring AI agent personas across 11 client targets.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0a1021"/><stop offset=".55" stop-color="#111827"/><stop offset="1" stop-color="#17112d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#56e8df"/><stop offset=".5" stop-color="#74a7ff"/><stop offset="1" stop-color="#bc91ff"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#6d57dd" stop-opacity=".23"/><stop offset="1" stop-color="#6d57dd" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#abc2ff" stroke-opacity=".045"/></pattern>
+  </defs>
+  <rect x="1" y="1" width="1278" height="428" rx="26" fill="url(#background)" stroke="#2a3452"/>
+  <rect x="1" y="1" width="1278" height="428" rx="26" fill="url(#grid)"/>
+  <ellipse cx="1080" cy="215" rx="310" ry="280" fill="url(#glow)"/>
+  <path d="M80 64H1200" stroke="url(#accent)" stroke-opacity=".6"/>
+  <g transform="translate(944 98)">
+    <path d="M100 0 190 36V116C190 181 144 214 100 236 56 214 10 181 10 116V36Z" fill="#17243a" stroke="url(#accent)" stroke-width="3"/>
+    <path d="M100 22 170 50V116C170 165 138 194 100 214" fill="none" stroke="#a6b4ff" stroke-opacity=".18"/>
+    <path d="m64 88-28 30 28 30m72-60 28 30-28 30m-25-78-22 96" fill="none" stroke="url(#accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="190" cy="36" r="5" fill="#67e8df"/>
+    <circle cx="10" cy="116" r="4" fill="#b69aff"/>
+  </g>
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <text x="80" y="111" fill="#85eee3" font-size="13" font-weight="600" letter-spacing="4">CONFIGURE YOUR AGENTS. OWN YOUR WORKFLOW.</text>
+    <text x="76" y="199" fill="url(#accent)" font-size="72" font-weight="800" letter-spacing="7">破甲</text>
+    <text x="80" y="248" fill="#f0f4ff" font-size="36" font-weight="650" letter-spacing=".5">Agent Persona Deployer</text>
+    <text x="81" y="286" fill="#a7b4d1" font-size="17">Deploy · Switch · Inspect · Restore</text>
+    <g transform="translate(80 324)">
+      <rect width="142" height="32" rx="16" fill="#153b41" stroke="#2c6768"/>
+      <text x="71" y="21" fill="#92eee2" font-size="12" text-anchor="middle" font-weight="600">11 CLIENT TARGETS</text>
+      <rect x="156" width="133" height="32" rx="16" fill="#202c4a" stroke="#3a5079"/>
+      <text x="222" y="21" fill="#b1cdff" font-size="12" text-anchor="middle" font-weight="600">POWERSHELL 5.1+</text>
+      <rect x="303" width="113" height="32" rx="16" fill="#302340" stroke="#604779"/>
+      <text x="359" y="21" fill="#dbbcff" font-size="12" text-anchor="middle" font-weight="600">WINDOWS</text>
+    </g>
+    <text x="80" y="394" fill="#637594" font-size="11" letter-spacing="2">A LOCAL TOOLKIT FOR AI AGENT PERSONA MANAGEMENT</text>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+# Fixture: 模拟 @deepseek-ai/dsh-web-app/presets/<id>.patch.yml 的出厂声明结构
+# （- insert: 包裹、persona 用折叠块 `>-`、条目内带注释、带 !!js 表达式）。
+# 仅供 tests\verify-patch-dryrun.ps1 的 I-2 段使用，通过 DSH_PRESET_FILE 注入，
+# 让干跑测试不依赖真机 DSH 安装。
+- insert:
+    - id: preset-cordis
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: cordis
+        order: 4
+        plugins:
+          # Same persona as the shipped file: folded style, single line.
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: >-
+                You are a coding agent powered by the {{model}} model.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
